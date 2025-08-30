@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        .card { display: inline-block; background: #f4f4f4; padding: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <h1>🌤️ Simple Weather App</h1>
+    <form method="POST">
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    {% if weather %}
+        <div class="card">
+            {% if weather.error %}
+                <p style="color:red;">{{ weather.error }}</p>
+            {% else %}
+                <h2>{{ weather.city }}</h2>
+                <p>Temperature: {{ weather.temp }} °C</p>
+                <p>Condition: {{ weather.desc }}</p>
+                <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="weather icon">
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>
